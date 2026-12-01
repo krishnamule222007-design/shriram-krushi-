@@ -1,84 +1,398 @@
-*{box-sizing:border-box}
-body{margin:0;background:#eef4e8;color:#172b17;font-family:Arial,"Noto Sans Devanagari",sans-serif}
-.app{min-height:100vh}
-.topbar{display:flex;align-items:center;gap:12px;background:#146c2e;color:#fff;padding:14px 20px}
-.brand-mark{font-size:30px}.topbar h1{font-size:20px;margin:0}.topbar p{margin:3px 0 0;font-size:12px}
-.content{max-width:1000px;margin:20px auto;padding:0 14px}
-.panel{background:#fff;border-radius:14px;padding:18px;margin-bottom:20px;box-shadow:0 3px 14px #00000012}
-.panel h2{margin:0 0 15px;color:#176b2c}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-label{display:block;font-weight:600;font-size:14px}
-label input,select{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #c7d8c4;border-radius:8px;background:#fff;font-size:15px}
-.wide{grid-column:1/-1}
-.table-wrap{overflow-x:auto;margin-top:15px}
-table{width:100%;border-collapse:collapse}
-.edit-table th,.edit-table td{padding:9px;border:1px solid #d9e2d7;text-align:center}
-.edit-table th{background:#176b2c;color:white}
-.edit-table select{min-width:130px}.qty{width:65px;padding:8px}
-.remove{border:0;background:#ffe4e4;color:#b42318;padding:8px;border-radius:6px}
-button{cursor:pointer;border:0;border-radius:9px;padding:11px 15px;font-weight:bold}
-.secondary{background:#e5f4c7;color:#245b1b;margin-top:12px}
-.primary{background:#176b2c;color:#fff;font-size:16px}
-.actions{margin-top:16px}
-.paid-field{max-width:250px;margin-top:15px}
-.invoice{background:white;border:2px solid #2c7c35;border-radius:12px;padding:22px;max-width:780px;margin:0 auto;box-shadow:0 4px 18px #00000012}
-.invoice-head{text-align:center;border-bottom:3px solid #2c7c35;padding-bottom:12px}
-.leaf{font-size:24px}.invoice-head h1{margin:4px 0;color:#176b2c;font-size:32px}
-.tagline{font-weight:bold;color:#375e9b;margin:5px}.shopline{background:#e4f4b8;color:#185d27;padding:8px;border-radius:20px;font-weight:bold}
-.bill-title{text-align:center;background:#176b2c;color:white;border-radius:20px;margin:15px auto;padding:8px;max-width:220px}
-.bill-meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin:12px 0}
-.customer-box{background:#f1f9df;border:1px solid #74a956;padding:12px;border-radius:9px;line-height:1.8;margin-bottom:14px}
-.bill-table th{background:#176b2c;color:white}.bill-table th,.bill-table td{border:1px solid #555;padding:8px;text-align:center;font-size:13px}
-.summary{margin:14px 0 0 auto;max-width:360px;border:1px solid #555}
-.summary div{display:flex;justify-content:space-between;padding:9px;border-bottom:1px solid #ccc}
-.summary div:last-child{border-bottom:0}.summary .grand{background:#ffed52;font-size:18px;font-weight:bold}.summary .balance{background:#f7d8d8;font-weight:bold}
-.bill-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:20px 0}
-.message{color:#26732b;font-weight:bold;font-size:18px;line-height:1.6}
-.signature{text-align:center;border:1px solid #aaa;border-radius:8px;padding:12px;min-width:190px;font-size:13px}
-.sign-line{height:30px;border-bottom:1px solid #444;margin:6px}
-.thanks{background:#176b2c;color:#fff;text-align:center;padding:13px;border-radius:25px;font-weight:bold;font-size:22px}
-.footer-note{text-align:center;background:#f2d63c;padding:9px;font-weight:bold;border-radius:6px;margin-bottom:0}
-@media(max-width:600px){.invoice{padding:12px}.invoice-head h1{font-size:23px}.bill-table th,.bill-table td{padding:5px;font-size:11px}.bill-meta{font-size:11px}.bill-footer{flex-direction:column;align-items:stretch}.summary{max-width:none}.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}}
-@media print{
- @page{size:A4 portrait;margin:10mm}
- body{background:white!important;color:#000}
- .no-print,.topbar,.panel{display:none!important}
- .content{margin:0;padding:0;max-width:none}
- .invoice{box-shadow:none;border:1.5px solid #26732b;border-radius:0;padding:10mm;max-width:none;width:100%}
- *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
- .invoice-head h1{font-size:25pt}.bill-table th,.bill-table td{font-size:10pt}
+
+* {
+  box-sizing: border-box;
 }
 
-.photo-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.shop-heading{flex:1;text-align:center;min-width:0}
-.photo-placeholder{flex:0 0 96px;height:110px;border:1px dashed #26732b;background:#f4f8e5;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;color:#23632b;font-size:13px;font-weight:bold}
-.shop-heading h1{font-size:25px}
-.licence{font-size:12px;line-height:1.6;font-weight:bold}
-.terms{font-size:12px;line-height:1.65;border:1px solid #777;padding:9px;margin-top:14px}
-.buyer-sign{font-size:13px;text-align:center;min-width:180px}
-@media(max-width:600px){.photo-placeholder{flex-basis:70px;height:90px;font-size:11px}.shop-heading h1{font-size:18px}.licence{font-size:10px}.terms{font-size:10px}}
-@media print{.photo-placeholder{border:1px dashed #333}}
-
-
-.history-list{display:flex;flex-direction:column;gap:8px}
-.history-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px;border:1px solid #d5e4cf;border-radius:8px;background:#f8fbf4}
-@media print{
- @page{size:A5 landscape;margin:5mm}
- html,body,#root,.app{margin:0!important;padding:0!important;width:100%!important;background:#fff!important}
- .no-print,.topbar,.panel{display:none!important}
- .content{margin:0!important;padding:0!important;width:100%!important;max-width:none!important}
- .print-sheet{display:block!important;width:100%!important;margin:0!important}
- .invoice-copy{display:block!important;width:100%!important;height:138mm!important;max-width:none!important;overflow:hidden!important;padding:4mm!important;margin:0!important;border:1px solid #26732b!important;border-radius:0!important;box-shadow:none!important}
- .photo-placeholder{flex-basis:22mm!important;height:25mm!important;font-size:8pt!important}
- .photo-heading{gap:2mm!important}.shop-heading h1{font-size:17pt!important;margin:0!important}
- .shopline{font-size:8pt!important;padding:2px!important;margin:2px 0!important}.tagline{font-size:8pt!important;margin:2px!important}
- .licence{font-size:7pt!important;line-height:1.25!important;margin:2px!important}
- .invoice-head{padding-bottom:2mm!important}.bill-title{font-size:10pt!important;margin:2mm auto!important;padding:2mm!important;max-width:none!important}
- .bill-meta,.customer-box{font-size:8pt!important}.customer-box{line-height:1.35!important;padding:2mm!important;margin-bottom:2mm!important}
- .bill-table th,.bill-table td{font-size:7pt!important;padding:1.2mm!important;line-height:1.15!important}
- .summary{max-width:75mm!important;margin:2mm 0 0 auto!important}.summary div{font-size:8pt!important;padding:1.3mm!important}
- .summary .grand{font-size:10pt!important}.terms{font-size:7pt!important;line-height:1.3!important;padding:1.5mm!important;margin-top:2mm!important}
- .bill-footer{gap:4mm!important;margin:2mm 0!important}.buyer-sign,.signature{font-size:7pt!important;min-width:35mm!important;padding:1mm!important}
- .sign-line{height:6mm!important;margin:1mm!important}.thanks{font-size:11pt!important;padding:2mm!important}
- *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+body {
+  margin: 0;
+  background: #edf3e5;
+  color: #202b1d;
+  font-family: Arial, "Noto Sans Devanagari", sans-serif;
 }
+
+.app { min-height: 100vh; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 22px;
+  background: #176b2c;
+  color: white;
+}
+
+.topbar h1 { margin: 0; font-size: 22px; }
+.topbar p { margin: 4px 0 0; }
+.brand-mark { font-size: 32px; }
+
+.content {
+  max-width: 1050px;
+  margin: 20px auto;
+  padding: 0 14px;
+}
+
+.panel {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #00000012;
+}
+
+.panel h2 { color: #176b2c; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+label input, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #a8c99a;
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+.wide { grid-column: 1 / -1; }
+.table-wrap { overflow-x: auto; margin-top: 15px; }
+table { width: 100%; border-collapse: collapse; }
+
+.edit-table th, .edit-table td {
+  border: 1px solid #cbd8c5;
+  padding: 9px;
+  text-align: center;
+}
+
+.edit-table th {
+  background: #176b2c;
+  color: white;
+}
+
+.qty { width: 65px; padding: 7px; }
+
+button {
+  border: 0;
+  border-radius: 7px;
+  padding: 11px 15px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.primary {
+  background: #176b2c;
+  color: white;
+}
+
+.secondary {
+  background: #f2dc42;
+  color: #263d1c;
+  margin: 5px;
+}
+
+.remove {
+  background: #ffe0e0;
+  color: #a00;
+}
+
+.paid-field {
+  max-width: 250px;
+  margin-top: 15px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  border-bottom: 1px solid #dce5d6;
+}
+
+.invoice {
+  max-width: 780px;
+  margin: 20px auto;
+  padding: 16px;
+  background: white;
+  border: 2px solid #247333;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px #00000012;
+}
+
+.invoice-head {
+  border: 2px solid #247333;
+  padding: 8px;
+  background: #fffde8;
+}
+
+.photo-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.photo-placeholder {
+  flex: 0 0 90px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px dashed #247333;
+  border-radius: 7px;
+  background: #e9f4d5;
+  color: #176b2c;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.shop-heading {
+  flex: 1;
+  text-align: center;
+  min-width: 0;
+}
+
+.shop-heading h1 {
+  color: #176b2c;
+  font-size: 25px;
+  margin: 3px 0 7px;
+  font-weight: 900;
+}
+
+.shopline {
+  background: #e5f1bd;
+  color: #205c28;
+  padding: 7px;
+  font-weight: bold;
+  line-height: 1.5;
+  margin: 5px 0;
+}
+
+.tagline {
+  color: #9b4b12;
+  font-weight: bold;
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+.licence {
+  font-size: 12px;
+  line-height: 1.6;
+  font-weight: bold;
+  margin: 5px 0;
+}
+
+.bill-title {
+  background: #176b2c;
+  color: white;
+  border: 2px solid #f2d53b;
+  text-align: center;
+  padding: 9px 5px;
+  font-size: 17px;
+  margin: 10px 0;
+}
+
+.bill-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.customer-box {
+  border: 1px solid #438343;
+  background: #f3f8e8;
+  border-radius: 5px;
+  padding: 9px;
+  line-height: 1.8;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.bill-table {
+  table-layout: auto;
+  margin-top: 8px;
+}
+
+.bill-table th {
+  background: #267638;
+  color: white;
+  font-size: 11px;
+}
+
+.bill-table th,
+.bill-table td {
+  border: 1px solid #555;
+  padding: 6px 3px;
+  text-align: center;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.summary {
+  max-width: 330px;
+  margin: 12px 0 12px auto;
+  border: 1px solid #555;
+}
+
+.summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px;
+  border-bottom: 1px solid #ccc;
+  font-size: 12px;
+}
+
+.summary .grand {
+  background: #ffeb54;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.summary .balance {
+  background: #f8dddd;
+  font-weight: bold;
+}
+
+.terms {
+  border: 1px solid #555;
+  padding: 9px;
+  font-size: 11px;
+  line-height: 1.65;
+  margin-top: 10px;
+  text-align: justify;
+}
+
+.bill-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 18px 0;
+}
+
+.buyer-sign, .signature {
+  width: 48%;
+  text-align: center;
+  font-size: 12px;
+  padding: 8px;
+}
+
+.sign-line {
+  height: 35px;
+  border-bottom: 1px solid #444;
+  margin: 5px;
+}
+
+.thanks {
+  background: #176b2c;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  font-size: 20px;
+  font-weight: bold;
+  border-radius: 5px;
+  border-bottom: 4px solid #f2d53b;
+}
+
+@media(max-width:600px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .wide { grid-column: auto; }
+  .invoice { padding: 8px; }
+  .shop-heading h1 { font-size: 18px; }
+  .photo-placeholder {
+    flex-basis: 65px;
+    height: 80px;
+    font-size: 10px;
+  }
+  .licence { font-size: 9px; }
+  .bill-table th, .bill-table td {
+    font-size: 9px;
+    padding: 4px 2px;
+  }
+  .bill-footer { gap: 5px; }
+}
+
+@page {
+  size: A5 portrait;
+  margin: 5mm;
+}
+
+@media print {
+  html, body {
+    width: 148mm;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  .no-print,
+  .topbar,
+  .panel {
+    display: none !important;
+  }
+
+  .content {
+    width: 138mm;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .invoice {
+    display: block !important;
+    width: 138mm;
+    max-width: none;
+    margin: 0;
+    padding: 4mm;
+    border: 1.5px solid #247333;
+    border-radius: 0;
+    box-shadow: none;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .photo-placeholder,
+  .invoice-head,
+  .shopline,
+  .bill-title,
+  .bill-table th,
+  .summary .grand,
+  .summary .balance,
+  .thanks {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .bill-table th, .bill-table td {
+    font-size: 8px;
+    padding: 3px 2px;
+  }
+
+  .terms {
+    font-size: 9px;
+  }
+
+  .invoice-head h1 {
+    font-size: 19px;
+  }
+ }
+   
