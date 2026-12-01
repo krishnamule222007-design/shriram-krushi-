@@ -48,3 +48,13 @@ button{cursor:pointer;border:0;border-radius:9px;padding:11px 15px;font-weight:b
  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
  .invoice-head h1{font-size:25pt}.bill-table th,.bill-table td{font-size:10pt}
 }
+
+.photo-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.shop-heading{flex:1;text-align:center;min-width:0}
+.photo-placeholder{flex:0 0 96px;height:110px;border:1px dashed #26732b;background:#f4f8e5;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;color:#23632b;font-size:13px;font-weight:bold}
+.shop-heading h1{font-size:25px}
+.licence{font-size:12px;line-height:1.6;font-weight:bold}
+.terms{font-size:12px;line-height:1.65;border:1px solid #777;padding:9px;margin-top:14px}
+.buyer-sign{font-size:13px;text-align:center;min-width:180px}
+@media(max-width:600px){.photo-placeholder{flex-basis:70px;height:90px;font-size:11px}.shop-heading h1{font-size:18px}.licence{font-size:10px}.terms{font-size:10px}}
+@media print{.photo-placeholder{border:1px dashed #333}}
