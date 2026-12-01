@@ -68,23 +68,29 @@ function BillPage() {
 
         <section className="invoice" id="print-bill">
           <div className="invoice-head">
-            <div className="leaf">🌿</div>
-            <h1>श्रीराम कृषी विकास केंद्र</h1>
-            <p className="tagline">शेतीच्या साथ... प्रगतीची वाट...</p>
-            <p className="shopline">खते • बियाणे • कीटकनाशके • शेतीपूरक साहित्य</p>
+            <div className="photo-heading">
+              <div className="photo-placeholder"><span>श्रीराम<br/>फोटो</span></div>
+              <div className="shop-heading">
+                <h1>श्रीराम कृषी विकास केंद्र</h1>
+                <p className="shopline">श्री मुरुडेश्वर देवस्थान शॉपिंग सेंटर, गाळा क्र. २४०,<br/>मुरुड, ता. जि. लातूर</p>
+                <p className="tagline">उत्कृष्ट बियाणे, रासायनिक खते व कीटकनाशक औषधांचे विक्रेते</p>
+                <p className="licence">GSTIN: 27AWQPM2968K1ZO<br/>Pesticide Lic.No.: LCID1120220491LTR<br/>मो. 9763593013</p>
+              </div>
+              <div className="photo-placeholder"><span>चाकेवाडी<br/>मौली महाराज<br/>फोटो</span></div>
+            </div>
           </div>
-          <h2 className="bill-title">ग्राहक बिल</h2>
-          <div className="bill-meta"><span>दिनांक: {new Date().toLocaleDateString("mr-IN")}</span><span>बिल क्रमांक: {Date.now().toString().slice(-6)}</span></div>
+          <h2 className="bill-title">किटकनाशक विक्री रोख / उधार पावती — TAX INVOICE</h2>
+          <div className="bill-meta"><span>दिनांक: {new Date().toLocaleDateString("mr-IN")}</span><span>पावती नं.: 180</span></div>
           <div className="customer-box">
-            <strong>ग्राहक:</strong> {customer || "________________________"}<br/>
+            <strong>खरेदीदाराचे नाव व पत्ता:</strong> {customer || "________________________"}<br/>
             <strong>मोबाईल:</strong> {phone || "________________________"}<br/>
             <strong>पत्ता:</strong> {address || "________________________"}
           </div>
           <table className="bill-table">
-            <thead><tr><th>अ.क्र.</th><th>उत्पादनाचे नाव</th><th>Qty</th><th>दर ₹</th><th>GST</th><th>रक्कम ₹</th></tr></thead>
+            <thead><tr><th>अ.क्र.</th><th>औषधाचे नाव</th><th>कंपनी</th><th>बॅच/लॉट</th><th>अंतिम तारीख</th><th>पॅकिंग</th><th>नग</th><th>दर ₹</th><th>GST</th><th>रुपये ₹</th></tr></thead>
             <tbody>{rows.map((row, i) => {
               const p = selectedProduct(row.product), amount = p.rate * Number(row.qty || 0);
-              return <tr key={i}><td>{i+1}</td><td>{row.product}</td><td>{row.qty}</td><td>{p.rate.toFixed(2)}</td><td>{p.gst}%</td><td>{(amount + amount*p.gst/100).toFixed(2)}</td></tr>;
+              return <tr key={i}><td>{i+1}</td><td>{row.product}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>{row.qty}</td><td>{p.rate.toFixed(2)}</td><td>{p.gst}%</td><td>{(amount + amount*p.gst/100).toFixed(2)}</td></tr>;
             })}</tbody>
           </table>
           <div className="summary">
@@ -94,12 +100,17 @@ function BillPage() {
             <div><span>भरलेली रक्कम</span><strong>₹ {Number(paid || 0).toFixed(2)}</strong></div>
             <div className="balance"><span>बाकी रक्कम</span><strong>₹ {balance.toFixed(2)}</strong></div>
           </div>
-          <div className="bill-footer">
-            <div className="message">शेतकरी समृद्धीची,<br/>शेतकरी सुखीचा शुभेच्छा!</div>
-            <div className="signature"><span>आपला विश्वासू</span><div className="sign-line"></div><strong>श्रीराम कृषी विकास केंद्र</strong></div>
+          <div className="terms">
+            <strong>अटी व सूचना:</strong><br/>
+            १) या बिलातील सर्व माल विषारी असून फक्त शेती उपयोगासाठीच आहे.<br/>
+            २) एकदा विकलेला माल परत किंवा बदलून मिळणार नाही.<br/>
+            ३) बिलामधील नमूद केलेली कीटकनाशके माझ्या मर्जीने मी घेतली आहेत. फवारणी करताना घ्यावयाच्या संपूर्ण दक्षतेबाबत मला माहिती दिलेली असून पुढील जबाबदारी माझी राहील. याकरिता सही करीत आहे.
           </div>
-          <div className="thanks">धन्यवाद! पुन्हा भेट द्या!</div>
-          <p className="footer-note">शेतीसाठी आधुनिक तंत्रज्ञान, उत्तम दर्जा आणि योग्य दर!</p>
+          <div className="bill-footer">
+            <div className="buyer-sign"><strong>खरेदीदाराची सही / अंगठा</strong><div className="sign-line"></div></div>
+            <div className="signature"><span>विक्रेत्याची सही</span><div className="sign-line"></div><strong>श्रीराम कृषी विकास केंद्र</strong></div>
+          </div>
+          <div className="thanks">धन्यवाद!</div>
         </section>
       </main>
     </div>
@@ -111,4 +122,3 @@ function App() {
 }
 
 createRoot(document.getElementById("root")).render(<App />);
-
